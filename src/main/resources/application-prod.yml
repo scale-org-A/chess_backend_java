@@ -1,0 +1,32 @@
+spring:
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      database: ${REDIS_DB:0}
+
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:db}:${DB_PORT:5432}/${DB_NAME:chess}
+    username: ${DB_USER:chess}
+    password: ${DB_PASSWORD:chess}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate.dialect: org.hibernate.dialect.PostgreSQLDialect
+
+server:
+  port: ${PORT:8080}
+
+chess:
+  jwt:
+    secret: ${CHESS_JWT_SECRET}
+    expiration-seconds: 604800
+    issuer: "chess-backend"
+
+logging:
+  level:
+    root: INFO
+

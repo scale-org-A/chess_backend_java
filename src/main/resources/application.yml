@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: chess-backend
+
+  profiles:
+    active: dev
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+
+server:
+  port: 8080
+
+chess:
+  jwt:
+    secret: "change-this-secret-in-prod"
+    expiration-seconds: 604800 # 7 days
+    issuer: "chess-backend"
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+
+logging:
+  level:
+    root: INFO
+

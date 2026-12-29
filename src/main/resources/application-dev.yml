@@ -1,0 +1,24 @@
+spring:
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/chess
+    username: chess
+    password: chess
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate.dialect: org.hibernate.dialect.PostgreSQLDialect
+
+logging:
+  level:
+    org.springframework.web: INFO
+    org.springframework.messaging: INFO
+
